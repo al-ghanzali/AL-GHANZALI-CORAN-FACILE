@@ -175,14 +175,7 @@ async function render(data) {
     const article = document.createElement('article');
     article.className = 'verse';
 
-    if (ayah.num === 1 && data.number !== 1 && data.number !== 9) {
-  const basmalaEl = document.createElement('p');
-  basmalaEl.className = 'arabic';
-  basmalaEl.lang = 'ar';
-  basmalaEl.dir = 'rtl';
-  basmalaEl.textContent = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
-  article.append(basmalaEl);
-}
+  
 
 const ar = document.createElement('p');
 ar.className = 'arabic';
