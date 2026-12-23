@@ -1,1 +1,19 @@
-{"name":"Coran Facile","short_name":"Coran Facile","description":"Apprendre le Coran pas à pas en français","start_url":"./index.html","display":"standalone","background_color":"#f7f5ed","theme_color":"#0c5b46","lang":"fr","icons":[]}
+{
+  "name": "J’apprends le Coran Facile",
+  "short_name": "Coran Facile",
+  "description": "Apprendre le Coran pas à pas en français",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ed",
+  "theme_color": "#0c5b46",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./icone-application.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
