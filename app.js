@@ -237,7 +237,9 @@ async function fetchSurah(n, edition) {
 
   const ayahs = ar.ayahs.map((a, i) => {
     let text = a.text;
-
+if (a.numberInSurah === 1 && n !== 1 && n !== 9) {
+  text = text.replace(basmala, '').trim();
+}
   // Basmala conservée au début des sourates
     
 
