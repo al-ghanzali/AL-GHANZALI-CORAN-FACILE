@@ -15,7 +15,7 @@ async function getTranslation(n,edition){return getMeta(`translation-${n}-${edit
 async function getAudio(key){try{return await dbAction('audio','readonly',s=>s.get(key))}catch{return null}}
 async function ensureLanguageSelector(){if(document.querySelector('#translation-language'))return;const wrap=document.createElement('div');wrap.className='language-picker';wrap.style.margin='12px 0';const label=document.createElement('label');label.htmlFor='translation-language';label.textContent='Langue de traduction : ';const select=document.createElement('select');select.id='translation-language';select.style.padding='8px';[['fr','Français'],['en','English'],['es','Español'],['pt','Português']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)});select.value='fr';select.onchange=async()=>{selectedEdition=EDITIONS[select.value]||EDITIONS.fr;await openSurah(current)};wrap.append(label,select);const meta=document.querySelector('#meta');if(meta?.parentNode)meta.parentNode.insertBefore(wrap,meta.nextSibling);else versesEl.parentNode.insertBefore(wrap,versesEl)}
 function fillList(items){list=items||[];sel.innerHTML='';list.forEach(s=>{const o=document.createElement('option');o.value=s.number;o.textContent=`${s.number}. ${s.englishName} — ${s.name}`;sel.append(o)})}
-async function fetchSurah(n,edition){const [ar,tr]=await Promise.all([api(`${API}/surah/${n}/ar.alafasy`),api(`${API}/surah/${n}/${edition}`)]);const texts=tr.ayahs.map(a=>a.text||'');await saveTranslation(n,edition,texts);return {number:ar.number,name:ar.name,englishName:ar.englishName,translationName:ar.englishNameTranslation,count:ar.numberOfAyahs,type:ar.revelationType,ayahs:ar.ayahs.map((a,i)=>({num:a.numberInSurah,text:a.text,audio:a.audio||'',fr:edition==='fr.hamidullah'?texts[i]:'',translation:texts[i]||''})),translationEdition:edition}}
+
 function btn(text,fn){const b=document.createElement('button');b.type='button';b.className='light';b.textContent=text;b.onclick=fn;return b}
 async function playAyah(ayah){
   stopContinuous();
@@ -222,17 +222,7 @@ async function render(data) {
   }
 }
 
-const playerControls=document.createElement('div');
-playerControls.className='verseactions';
-playerControls.style.margin='12px 0';
 
-playerControls.append(
-  btn('▶ Lire toute la sourate',startContinuous),
-  btn('⏸ Pause',pauseContinuous),
-  btn('▶ Reprendre',resumeContinuous)
-);
-
-versesEl.append(playerControls);
 
 async function fetchSurah(n, edition) {
   const [ar, tr] = await Promise.all([
