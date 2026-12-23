@@ -168,7 +168,30 @@ async function render(data) {
   );
 
   versesEl.append(playerControls);
+  if (data.number !== 9) {
+    const basmalaCard = document.createElement('article');
+    basmalaCard.className = 'verse';
 
+    const basmalaArabic = document.createElement('p');
+    basmalaArabic.className = 'arabic';
+    basmalaArabic.lang = 'ar';
+    basmalaArabic.dir = 'rtl';
+    basmalaArabic.textContent =
+      'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+
+    basmalaCard.append(basmalaArabic);
+
+    const fatihaTranslation = await getTranslation(1, selectedEdition);
+
+    if (fatihaTranslation?.[0]) {
+      const basmalaFrench = document.createElement('p');
+      basmalaFrench.className = 'translation';
+      basmalaFrench.textContent = fatihaTranslation[0];
+      basmalaCard.append(basmalaFrench);
+    }
+
+    versesEl.append(basmalaCard);
+  }
   const cached = await getTranslation(data.number, selectedEdition);
 
   for (const ayah of data.ayahs) {
