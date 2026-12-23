@@ -243,14 +243,44 @@ async function fetchSurah(n, edition) {
 
   const basmala = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 
-  const ayahs = ar.ayahs.map((a, i) => {
-    let text = a.text;
-if (a.numberInSurah === 1 && n !== 1 && n !== 9) {
-  text = text.replace(basmala, '').trim();
-}
-  // Basmala conservée au début des sourates
-    
+ const isFatiha = n === 1;
+const sourceAyahs = isFatiha ? ar.ayahs.slice(1) : ar.ayahs;
+const translationOffset = isFatiha ? 1 : 0;
 
+const normalizeArabic = word =>
+  word.normalize('NFD')
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+    .replace(/[ٱأإآ]/g, 'ا')
+    .trim();
+
+const basmalaWords = basmala.split(/\s+/);
+
+const ayahs = sourceAyahs.map((a, i) => {
+  let text = a.text || '';
+
+  if (i === 0 && n !== 1 && n !== 9) {
+    const words = text.trim().split(/\s+/);
+    const matchesBasmala = basmalaWords.every((word, index) =>
+      words[index] &&
+      normalizeArabic(words[index]) === normalizeArabic(word)
+    );
+
+    if (matchesBasmala) {
+      text = words.slice(basmalaWords.length).join(' ').trim();
+    }
+  }
+
+  const translationIndex = i + translationOffset;
+
+  return {
+    num: a.numberInSurah,
+    displayNum: i + 1,
+    text,
+    audio: a.audio || '',
+    fr: edition === 'fr.hamidullah' ? texts[translationIndex] : '',
+    translation: texts[translationIndex] || ''
+  };
+});
     return {
       num: a.numberInSurah,
       text,
