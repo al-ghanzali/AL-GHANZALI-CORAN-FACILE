@@ -244,7 +244,7 @@ async function fetchSurah(n, edition) {
   const basmala = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 
  const isFatiha = n === 1;
-const sourceAyahs = isFatiha ? ar.ayahs.slice(1) : ar.ayahs;
+const sourceAyahs = ar.ayahs;
 const translationOffset = isFatiha ? 1 : 0;
 
 const normalizeArabic = word =>
