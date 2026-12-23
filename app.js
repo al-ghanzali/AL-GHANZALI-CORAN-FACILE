@@ -274,14 +274,7 @@ const ayahs = sourceAyahs.map((a, i) => {
     translation: texts[translationIndex] || ''
   };
 });
-    return {
-      num: a.numberInSurah,
-      text,
-      audio: a.audio || '',
-      fr: edition === 'fr.hamidullah' ? texts[i] : '',
-      translation: texts[i] || ''
-    };
-  });
+   
 
   return {
     number: ar.number,
