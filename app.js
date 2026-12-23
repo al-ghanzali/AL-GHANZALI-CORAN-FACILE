@@ -175,12 +175,20 @@ async function render(data) {
     const article = document.createElement('article');
     article.className = 'verse';
 
-    const ar = document.createElement('p');
-    ar.className = 'arabic';
-    ar.lang = 'ar';
-    ar.dir = 'rtl';
-    ar.textContent = ayah.text;
+    if (ayah.num === 1 && data.number !== 1 && data.number !== 9) {
+  const basmalaEl = document.createElement('p');
+  basmalaEl.className = 'arabic';
+  basmalaEl.lang = 'ar';
+  basmalaEl.dir = 'rtl';
+  basmalaEl.textContent = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+  article.append(basmalaEl);
+}
 
+const ar = document.createElement('p');
+ar.className = 'arabic';
+ar.lang = 'ar';
+ar.dir = 'rtl';
+ar.textContent = ayah.text;
     const tr = document.createElement('p');
     tr.className = 'translation';
 
